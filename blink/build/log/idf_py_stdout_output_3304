@@ -1,0 +1,54 @@
+Command: cmake -G Ninja -B /Users/samiamenon/Documents/self-leveling-tray/blink/build -DPYTHON_DEPS_CHECKED=1 -DPYTHON=/Users/samiamenon/.espressif/tools/python/v6.1/venv/bin/python -DESP_PLATFORM=1 -DIDF_TARGET=esp32 -DCCACHE_ENABLE=False /Users/samiamenon/Documents/self-leveling-tray/blink
+-- Found Git: /usr/bin/git (found version "2.39.5 (Apple Git-154)")
+-- Minimal build - ON
+-- The C compiler identification is GNU 15.2.0
+-- The CXX compiler identification is GNU 15.2.0
+-- The ASM compiler identification is GNU
+-- Found assembler: /Users/samiamenon/.espressif/tools/xtensa-esp-elf/esp-15.2.0_20251204/xtensa-esp-elf/bin/xtensa-esp32-elf-gcc
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /Users/samiamenon/.espressif/tools/xtensa-esp-elf/esp-15.2.0_20251204/xtensa-esp-elf/bin/xtensa-esp32-elf-gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /Users/samiamenon/.espressif/tools/xtensa-esp-elf/esp-15.2.0_20251204/xtensa-esp-elf/bin/xtensa-esp32-elf-g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Building ESP-IDF components for target esp32
+-- KCONFIG_REPORT_VERBOSITY not set, using default
+-- Project sdkconfig file /Users/samiamenon/Documents/self-leveling-tray/blink/sdkconfig
+-- Compiler supported targets: xtensa-esp-elf
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- App "hello_world" version: e7eb9f8
+-- Found Python3: /Users/samiamenon/.espressif/tools/python/v6.1/venv/bin/python (found version "3.14.6") found components: Interpreter
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- Performing Test C_COMPILER_SUPPORTS_WFORMAT_SIGNEDNESS
+-- Performing Test C_COMPILER_SUPPORTS_WFORMAT_SIGNEDNESS - Success
+-- Setting up mbedtls configuration
+-- Linkage type is PUBLIC
+-- Adding linker script /Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_system/ld/esp32/memory.ld.in
+--   -> Preprocessing .in script: /Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_system/ld/esp32/memory.ld.in
+-- Adding linker script /Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_system/ld/esp32/sections.ld.in
+--   -> Preprocessing .in script: /Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_system/ld/esp32/sections.ld.in
+--   -> Applying ldgen processing: /Users/samiamenon/Documents/self-leveling-tray/blink/build/esp-idf/esp_system/ld/sections.ld.in
+-- Adding linker script /Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_rom/esp32/ld/esp32.rom.ld
+-- Adding linker script /Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_rom/esp32/ld/esp32.rom.api.ld
+-- Adding linker script /Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_rom/esp32/ld/esp32.rom.libgcc.ld
+-- Adding linker script /Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_rom/esp32/ld/esp32.rom.libc-funcs.ld
+-- Adding linker script /Users/samiamenon/.espressif/v6.1/esp-idf/components/soc/esp32/ld/esp32.peripherals.ld
+-- Adding linker script /Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_hal_regi2c/esp32/rom.regi2c.ld
+-- Components: app_update bootloader bootloader_support cxx efuse esp_app_format esp_blockdev esp_bootloader_format esp_common esp_driver_dma esp_driver_gpio esp_hal_ana_conv esp_hal_clock esp_hal_dma esp_hal_gpio esp_hal_gpspi esp_hal_i2s esp_hal_mspi esp_hal_pmu esp_hal_regi2c esp_hal_rtc_timer esp_hal_security esp_hal_systimer esp_hal_timg esp_hal_touch_sens esp_hal_uart esp_hal_usb esp_hal_wdt esp_hw_support esp_libc esp_mm esp_partition esp_pm esp_rom esp_security esp_stdio esp_system esp_timer esp_usb_cdc_rom_console esptool_py freertos hal heap log main mbedtls partition_table pthread soc spi_flash xtensa
+-- Component paths: /Users/samiamenon/.espressif/v6.1/esp-idf/components/app_update /Users/samiamenon/.espressif/v6.1/esp-idf/components/bootloader /Users/samiamenon/.espressif/v6.1/esp-idf/components/bootloader_support /Users/samiamenon/.espressif/v6.1/esp-idf/components/cxx /Users/samiamenon/.espressif/v6.1/esp-idf/components/efuse /Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_app_format /Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_blockdev /Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_bootloader_format /Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_common /Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_driver_dma /Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_driver_gpio /Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_hal_ana_conv /Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_hal_clock /Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_hal_dma /Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_hal_gpio /Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_hal_gpspi /Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_hal_i2s /Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_hal_mspi /Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_hal_pmu /Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_hal_regi2c /Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_hal_rtc_timer /Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_hal_security /Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_hal_systimer /Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_hal_timg /Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_hal_touch_sens /Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_hal_uart /Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_hal_usb /Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_hal_wdt /Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_hw_support /Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_libc /Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_mm /Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_partition /Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_pm /Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_rom /Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_security /Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_stdio /Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_system /Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_timer /Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_usb_cdc_rom_console /Users/samiamenon/.espressif/v6.1/esp-idf/components/esptool_py /Users/samiamenon/.espressif/v6.1/esp-idf/components/freertos /Users/samiamenon/.espressif/v6.1/esp-idf/components/hal /Users/samiamenon/.espressif/v6.1/esp-idf/components/heap /Users/samiamenon/.espressif/v6.1/esp-idf/components/log /Users/samiamenon/Documents/self-leveling-tray/blink/main /Users/samiamenon/.espressif/v6.1/esp-idf/components/mbedtls /Users/samiamenon/.espressif/v6.1/esp-idf/components/partition_table /Users/samiamenon/.espressif/v6.1/esp-idf/components/pthread /Users/samiamenon/.espressif/v6.1/esp-idf/components/soc /Users/samiamenon/.espressif/v6.1/esp-idf/components/spi_flash /Users/samiamenon/.espressif/v6.1/esp-idf/components/xtensa
+-- Configuring done (16.1s)
+-- Generating done (0.3s)
+-- Build files have been written to: /Users/samiamenon/Documents/self-leveling-tray/blink/build
