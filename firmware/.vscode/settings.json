@@ -1,3 +1,7 @@
 {
-    "cmake.sourceDirectory": "/Users/devas/Desktop/eecs149/self-leveling-tray/firmware/drive"
+    "cmake.sourceDirectory": "/Users/devas/Desktop/eecs149/self-leveling-tray/firmware/drive",
+    "C_Cpp.default.compileCommands": [
+        "${workspaceFolder}/drive/build/compile_commands.json",
+        "${workspaceFolder}/tray/build/compile_commands.json"
+    ]
 }

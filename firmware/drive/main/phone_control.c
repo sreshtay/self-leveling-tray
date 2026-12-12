@@ -11,6 +11,12 @@
 #include "esp_log.h"
 
 #define PORT UART_NUM_2
+// 1 = robot won't drive unless the tray heartbeat is arriving
+// set to 0 while testing without the tray connected
+#define REQUIRE_TRAY 0
+
+// when the phone last pinged us
+static volatile TickType_t last_ping = 0;
 
 // shared between the web handlers (they write) and the drive task (it reads)
 // volatile so the compiler always rereads them instead of using an old copy
@@ -28,6 +34,7 @@ static const char *PAGE =
     "onchange=\"fetch('/speed?v='+this.value)\">"
     "<p><button style='font-size:30px' onclick=\"fetch('/start')\">START</button></p>"
     "<p><button style='font-size:30px' onclick=\"fetch('/stop')\">STOP</button></p>"
+    "<script>setInterval(()=>fetch('/ping'),500)</script>"
     "</body></html>";
 
 // runs when the phone visits "/", sends back the webpage
@@ -81,6 +88,14 @@ static esp_err_t speed_get(httpd_req_t *req)
     return ESP_OK;
 }
 
+// runs every 500 ms while the page is open, proves the phone is still there
+static esp_err_t ping_get(httpd_req_t *req)
+{
+    last_ping = xTaskGetTickCount();
+    httpd_resp_sendstr(req, "ok");
+    return ESP_OK;
+}
+
 // makes the esp32 its own wifi network that the phone joins
 static void wifi_start(void)
 {
@@ -128,8 +143,10 @@ static void web_start(void)
     httpd_uri_t start = {.uri = "/start", .method = HTTP_GET, .handler = start_get};
     httpd_uri_t stop = {.uri = "/stop", .method = HTTP_GET, .handler = stop_get};
     httpd_uri_t spd = {.uri = "/speed", .method = HTTP_GET, .handler = speed_get};
+    httpd_uri_t ping = {.uri = "/ping", .method = HTTP_GET, .handler = ping_get};
 
     // register them with the server
+    httpd_register_uri_handler(server, &ping);
     httpd_register_uri_handler(server, &page);
     httpd_register_uri_handler(server, &start);
     httpd_register_uri_handler(server, &stop);
@@ -152,21 +169,29 @@ static void send_kobuki(int16_t sp, int16_t radius)
     data[9] = checksum;
     uart_write_bytes(PORT, data, 10);
 }
-
-// runs forever, reads running and speed, drives the kobuki
+int motion_tick(int target, bool urgent);
+bool tray_alive(void);
 static void drive_task(void *arg)
 {
     while (1)
     {
-        // drive straight at the slider speed if running, otherwise stop
-        if (running)
+        // phone lost if no ping in 1.5 s
+        bool phone_lost = (xTaskGetTickCount() - last_ping) > pdMS_TO_TICKS(1500);
+        // tray lost if its heartbeat stopped (only if we require it)
+        bool tray_lost = REQUIRE_TRAY && !tray_alive();
+        bool urgent = phone_lost || tray_lost;
+
+        // something went wrong while driving: stop and stay stopped
+        if (urgent && running)
         {
-            send_kobuki(speed, 0);
+            running = false;
+            ESP_LOGW("SAFE", "emergency stop (phone lost %d, tray lost %d)", phone_lost, tray_lost);
         }
-        else
-        {
-            send_kobuki(0, 0);
-        }
+
+        // ask motion.c what speed to send this tick
+        int target = running ? speed : 0;
+        send_kobuki(motion_tick(target, urgent), 0);
+
         // kobuki stops if it doesn't hear from us, so resend every 100 ms
         vTaskDelay(pdMS_TO_TICKS(100));
     }

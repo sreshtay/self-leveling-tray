@@ -3,6 +3,20 @@
 #include "driver/twai.h"
 #include "esp_log.h"
 #include "driver/gpio.h"
+#include <stdbool.h>
+
+// tells the drive board the tray is alive, every 50 ms
+static void tray_heartbeat_task(void *arg)
+{
+    while (1)
+    {
+        twai_message_t msg = {0};
+        msg.identifier = 0x101;
+        msg.data_length_code = 0; // no data, just "I'm alive"
+        twai_transmit(&msg, pdMS_TO_TICKS(10));
+        vTaskDelay(pdMS_TO_TICKS(50));
+    }
+}
 
 void app_main(void)
 {
@@ -15,6 +29,7 @@ void app_main(void)
     twai_filter_config_t f = TWAI_FILTER_CONFIG_ACCEPT_ALL();
     twai_driver_install(&g, &t, &f);
     twai_start();
+    xTaskCreate(tray_heartbeat_task, "tray_hb", 3072, NULL, 5, NULL);
 
     bool connected = false;
 

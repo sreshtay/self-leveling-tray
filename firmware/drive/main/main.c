@@ -56,7 +56,7 @@ void phone_control_start(void);
 void app_main(void)
 {
     kobuki_init();
-    // can_heartbeat_start();
+    can_heartbeat_start();
     phone_control_start();
     //  speed 100 is 100 mm / s
     // while (1)
