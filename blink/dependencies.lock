@@ -1,0 +1,21 @@
+dependencies:
+  espressif/servo:
+    component_hash: 590e8811e0542d04cef3d355cced4bdbdf132bdd8a770e894201ba24743b2acf
+    dependencies:
+    - name: idf
+      require: private
+      version: '>=4.4'
+    source:
+      registry_url: https://components.espressif.com/
+      type: service
+    version: 1.0.0
+  idf:
+    source:
+      type: idf
+    version: 6.1.0
+direct_dependencies:
+- espressif/servo
+- idf
+manifest_hash: 994d838d6c4f5510346c6f2899f2c5cd3d102daeee55551b0408a2f6977e4c35
+target: esp32
+version: 3.0.0
