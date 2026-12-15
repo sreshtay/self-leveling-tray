@@ -1,26 +1,26 @@
-// this file is for sending the proper speed to reach the acceleration necessary
+// ramps speed toward the target and warns the tray before each change
 
 #include "freertos/FreeRTOS.h"
 #include "driver/twai.h"
 #include "esp_log.h"
 #include <stdbool.h>
 
-#define ACCEL 200
-#define STEP 20
-#define WARN_ID 0x050
+#define ACCEL 200     // normal acceleration in mm/s^2
+#define STEP 20       // speed change per 100 ms tick
+#define WARN_ID 0x050 // CAN id for motion warnings
 #define EMERGENCY_ACCEL 600
 #define EMERGENCY_STEP 60
 
-static int current = 0;
-static int last_target = 0;
-static int wait_ticks = 0;
+static int current = 0;     // speed being sent now
+static int last_target = 0; // target from the last tick
+static int wait_ticks = 0;  // ticks left before ramping starts
 
+// packs acceleration and start time into 8 bytes, low byte first
 static void send_warning(int16_t ax, int16_t ay, int16_t az, uint16_t start_ms)
 {
     twai_message_t msg = {0};
     msg.identifier = WARN_ID;
     msg.data_length_code = 8;
-    // two bytes for acceleration
     msg.data[0] = ax & 0xFF;
     msg.data[1] = (ax >> 8) & 0xFF;
     msg.data[2] = ay & 0xFF;
@@ -40,57 +40,48 @@ static void send_warning(int16_t ax, int16_t ay, int16_t az, uint16_t start_ms)
     }
 }
 
-// called every 100 ms by drive_task with the speed we want, slowly gets there
-// urgent = true means something went wrong, brake hard with no waiting
-// returns the speed to actually send to the kobuki this tick
+// called every 100 ms, returns the speed to send this tick
+// urgent brakes hard with no waiting
 int motion_tick(int target, bool urgent)
 {
-    // emergency brakes harder
     int accel = urgent ? EMERGENCY_ACCEL : ACCEL;
     int step = urgent ? EMERGENCY_STEP : STEP;
 
-    // did the target change since last tick, button pressed or slider moved
+    // target changed, so warn the tray once
     if (target != last_target)
     {
-        // speeding up or braking
         int ax;
         if (target > current)
         {
-            ax = accel; // speeding up, positive acceleration
+            ax = accel;
         }
         else
         {
-            ax = -accel; // braking, negative acceleration
+            ax = -accel;
         }
 
-        // tell the tray what's coming and when it starts, now if urgent
+        // starts in 200 ms, or right away if urgent
         send_warning(ax, 0, 0, urgent ? 0 : 200);
-
-        // give the tray 2 ticks (200 ms) to get ready, none if urgent
         wait_ticks = urgent ? 0 : 2;
-
-        // remember this target so we only warn once per change
         last_target = target;
     }
 
-    // emergencies never wait
     if (urgent)
     {
         wait_ticks = 0;
     }
 
-    // if still giving the tray time then keep the same speed for now
+    // hold speed while the tray gets ready
     if (wait_ticks > 0)
     {
         wait_ticks--;
         return current;
     }
 
-    // move one step closer to the target
+    // one step closer without going past the target
     if (current < target)
     {
         current += step;
-        // don't go past the target
         if (current > target)
         {
             current = target;
@@ -99,14 +90,16 @@ int motion_tick(int target, bool urgent)
     else if (current > target)
     {
         current -= step;
-        // don't go past the target
         if (current < target)
         {
             current = target;
         }
     }
-    // if current == target, nothing to do
 
-    // this is the speed drive_task sends to the kobuki
+    return current;
+}
+
+int motion_current(void)
+{
     return current;
 }
