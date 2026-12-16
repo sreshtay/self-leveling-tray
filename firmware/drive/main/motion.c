@@ -11,9 +11,10 @@
 #define EMERGENCY_ACCEL 600
 #define EMERGENCY_STEP 60
 
-static int current = 0;     // speed being sent now
-static int last_target = 0; // target from the last tick
-static int wait_ticks = 0;  // ticks left before ramping starts
+static int current = 0;      // speed being sent now
+static int last_target = 0;  // target from the last tick
+static int wait_ticks = 0;   // ticks left before ramping starts
+static bool ramping = false; // true until current reaches the target
 
 // packs acceleration and start time into 8 bytes, low byte first
 static void send_warning(int16_t ax, int16_t ay, int16_t az, uint16_t start_ms)
@@ -64,6 +65,7 @@ int motion_tick(int target, bool urgent)
         send_warning(ax, 0, 0, urgent ? 0 : 200);
         wait_ticks = urgent ? 0 : 2;
         last_target = target;
+        ramping = true;
     }
 
     if (urgent)
@@ -96,10 +98,23 @@ int motion_tick(int target, bool urgent)
         }
     }
 
+    // ramp finished, tell the tray acceleration is back to 0
+    if (ramping && current == target)
+    {
+        send_warning(0, 0, 0, 0);
+        ramping = false;
+    }
+
     return current;
 }
 
 int motion_current(void)
 {
     return current;
+}
+
+// true while speeding up or slowing down
+bool motion_ramping(void)
+{
+    return ramping;
 }

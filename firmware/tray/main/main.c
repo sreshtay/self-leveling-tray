@@ -5,6 +5,10 @@
 #include "driver/gpio.h"
 #include <stdbool.h>
 
+void level_start(void);
+void level_warning(int ax, int ay, int start_ms);
+void level_base(float pitch, float roll, bool ok);
+
 // tells the drive board the tray is alive, every 50 ms
 static void tray_heartbeat_task(void *arg)
 {
@@ -31,12 +35,16 @@ void app_main(void)
     twai_start();
     xTaskCreate(tray_heartbeat_task, "tray_hb", 3072, NULL, 5, NULL);
 
+    // tray imu and servos
+    level_start();
+
     bool connected = false;
 
     while (1)
     {
         twai_message_t msg;
-        if (twai_receive(&msg, pdMS_TO_TICKS(200)) == ESP_OK)
+        // drive board sends every 20 ms, so 300 ms of nothing means it's gone
+        if (twai_receive(&msg, pdMS_TO_TICKS(300)) == ESP_OK)
         {
             if (msg.identifier == 0x100)
             {
@@ -46,13 +54,33 @@ void app_main(void)
                     ESP_LOGI("TRAY", "drive board connected");
                 }
                 if (msg.data[0] % 20 == 0)
+                {
                     ESP_LOGI("TRAY", "heartbeat %u", msg.data[0]);
+                }
+            }
+            // motion warning, low byte first
+            else if (msg.identifier == 0x050 && msg.data_length_code == 8)
+            {
+                int16_t ax = msg.data[0] | (msg.data[1] << 8);
+                int16_t ay = msg.data[2] | (msg.data[3] << 8);
+                uint16_t start_ms = msg.data[6] | (msg.data[7] << 8);
+                level_warning(ax, ay, start_ms);
+                ESP_LOGI("TRAY", "warning ax %d, ay %d, starts in %u ms", ax, ay, start_ms);
+            }
+            // robot tilt, hundredths of a degree
+            else if (msg.identifier == 0x060 && msg.data_length_code == 8)
+            {
+                int16_t p = msg.data[0] | (msg.data[1] << 8);
+                int16_t r = msg.data[2] | (msg.data[3] << 8);
+                level_base(p / 100.0f, r / 100.0f, msg.data[4] == 1);
             }
         }
         else if (connected)
         {
             connected = false;
-            ESP_LOGW("TRAY", "drive heartbeat LOST");
+            ESP_LOGW("TRAY", "drive board LOST");
+            // no more warnings coming, the robot tilt times out by itself
+            level_warning(0, 0, 0);
         }
     }
 }

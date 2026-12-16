@@ -53,12 +53,14 @@ void kobuki_drive(int16_t speed, int16_t radius, int seconds)
 void can_heartbeat_start(void);
 void phone_control_start(void);
 void kobuki_feedback_start(void);
+void base_tilt_start(void);
 
 void app_main(void)
 {
     kobuki_init();
     kobuki_feedback_start();
     can_heartbeat_start();
+    base_tilt_start();
     phone_control_start();
     //  speed 100 is 100 mm / s
     // while (1)
