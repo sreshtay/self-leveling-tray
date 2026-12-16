@@ -1,7 +1,7 @@
 {
     "version":            "1.3",
     "project_name":       "hello_world",
-    "project_version":    "3898297-dirty",
+    "project_version":    "1ce286e-dirty",
     "project_path":       "/Users/samiamenon/Documents/self-leveling-tray/blink",
     "idf_path":           "/Users/samiamenon/.espressif/v6.1/esp-idf",
     "build_dir":          "/Users/samiamenon/Documents/self-leveling-tray/blink/build",
@@ -21,12 +21,12 @@
     "monitor_toolprefix": "xtensa-esp32-elf-",
     "c_compiler":         "/Users/samiamenon/.espressif/tools/xtensa-esp-elf/esp-15.2.0_20251204/xtensa-esp-elf/bin/xtensa-esp32-elf-gcc",
     "config_environment" : {
-        "COMPONENT_KCONFIGS" : "/Users/samiamenon/.espressif/v6.1/esp-idf/components/efuse/Kconfig;/Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_common/Kconfig;/Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_driver_dma/Kconfig;/Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_driver_gpio/Kconfig;/Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_driver_ledc/Kconfig;/Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_hw_support/Kconfig;/Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_libc/Kconfig;/Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_mm/Kconfig;/Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_partition/Kconfig;/Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_pm/Kconfig;/Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_rom/Kconfig;/Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_security/Kconfig;/Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_stdio/Kconfig;/Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_system/Kconfig;/Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_timer/Kconfig;/Users/samiamenon/.espressif/v6.1/esp-idf/components/freertos/Kconfig;/Users/samiamenon/.espressif/v6.1/esp-idf/components/hal/Kconfig;/Users/samiamenon/.espressif/v6.1/esp-idf/components/heap/Kconfig;/Users/samiamenon/.espressif/v6.1/esp-idf/components/log/Kconfig;/Users/samiamenon/.espressif/v6.1/esp-idf/components/mbedtls/Kconfig;/Users/samiamenon/.espressif/v6.1/esp-idf/components/pthread/Kconfig;/Users/samiamenon/.espressif/v6.1/esp-idf/components/soc/Kconfig;/Users/samiamenon/.espressif/v6.1/esp-idf/components/spi_flash/Kconfig",
+        "COMPONENT_KCONFIGS" : "/Users/samiamenon/.espressif/v6.1/esp-idf/components/driver/Kconfig;/Users/samiamenon/.espressif/v6.1/esp-idf/components/efuse/Kconfig;/Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_common/Kconfig;/Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_driver_dma/Kconfig;/Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_driver_gpio/Kconfig;/Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_driver_ledc/Kconfig;/Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_hw_support/Kconfig;/Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_libc/Kconfig;/Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_mm/Kconfig;/Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_partition/Kconfig;/Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_pm/Kconfig;/Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_ringbuf/Kconfig;/Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_rom/Kconfig;/Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_security/Kconfig;/Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_stdio/Kconfig;/Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_system/Kconfig;/Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_timer/Kconfig;/Users/samiamenon/.espressif/v6.1/esp-idf/components/freertos/Kconfig;/Users/samiamenon/.espressif/v6.1/esp-idf/components/hal/Kconfig;/Users/samiamenon/.espressif/v6.1/esp-idf/components/heap/Kconfig;/Users/samiamenon/.espressif/v6.1/esp-idf/components/log/Kconfig;/Users/samiamenon/.espressif/v6.1/esp-idf/components/mbedtls/Kconfig;/Users/samiamenon/.espressif/v6.1/esp-idf/components/pthread/Kconfig;/Users/samiamenon/.espressif/v6.1/esp-idf/components/soc/Kconfig;/Users/samiamenon/.espressif/v6.1/esp-idf/components/spi_flash/Kconfig",
         "COMPONENT_KCONFIGS_PROJBUILD" : "/Users/samiamenon/.espressif/v6.1/esp-idf/components/app_update/Kconfig.projbuild;/Users/samiamenon/.espressif/v6.1/esp-idf/components/bootloader/Kconfig.projbuild;/Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_app_format/Kconfig.projbuild;/Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_rom/Kconfig.projbuild;/Users/samiamenon/.espressif/v6.1/esp-idf/components/esptool_py/Kconfig.projbuild;/Users/samiamenon/.espressif/v6.1/esp-idf/components/partition_table/Kconfig.projbuild"
     },
     "common_component_reqs": [ "cxx", "esp_libc", "freertos", "esp_hw_support", "heap", "log", "soc", "hal", "esp_rom", "esp_common", "esp_system", "esp_stdio", "xtensa" ],
-    "build_components" : [ "app_update", "bootloader", "bootloader_support", "cxx", "efuse", "esp_app_format", "esp_blockdev", "esp_bootloader_format", "esp_common", "esp_driver_dma", "esp_driver_gpio", "esp_driver_ledc", "esp_hal_ana_conv", "esp_hal_clock", "esp_hal_dma", "esp_hal_gpio", "esp_hal_gpspi", "esp_hal_i2s", "esp_hal_ledc", "esp_hal_mspi", "esp_hal_pmu", "esp_hal_regi2c", "esp_hal_rtc_timer", "esp_hal_security", "esp_hal_systimer", "esp_hal_timg", "esp_hal_touch_sens", "esp_hal_uart", "esp_hal_usb", "esp_hal_wdt", "esp_hw_support", "esp_libc", "esp_mm", "esp_partition", "esp_pm", "esp_rom", "esp_security", "esp_stdio", "esp_system", "esp_timer", "esp_usb_cdc_rom_console", "espressif__servo", "esptool_py", "freertos", "hal", "heap", "log", "main", "mbedtls", "partition_table", "pthread", "soc", "spi_flash", "xtensa", "" ],
-    "build_component_paths" : [ "/Users/samiamenon/.espressif/v6.1/esp-idf/components/app_update", "/Users/samiamenon/.espressif/v6.1/esp-idf/components/bootloader", "/Users/samiamenon/.espressif/v6.1/esp-idf/components/bootloader_support", "/Users/samiamenon/.espressif/v6.1/esp-idf/components/cxx", "/Users/samiamenon/.espressif/v6.1/esp-idf/components/efuse", "/Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_app_format", "/Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_blockdev", "/Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_bootloader_format", "/Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_common", "/Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_driver_dma", "/Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_driver_gpio", "/Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_driver_ledc", "/Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_hal_ana_conv", "/Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_hal_clock", "/Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_hal_dma", "/Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_hal_gpio", "/Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_hal_gpspi", "/Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_hal_i2s", "/Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_hal_ledc", "/Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_hal_mspi", "/Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_hal_pmu", "/Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_hal_regi2c", "/Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_hal_rtc_timer", "/Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_hal_security", "/Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_hal_systimer", "/Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_hal_timg", "/Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_hal_touch_sens", "/Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_hal_uart", "/Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_hal_usb", "/Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_hal_wdt", "/Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_hw_support", "/Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_libc", "/Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_mm", "/Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_partition", "/Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_pm", "/Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_rom", "/Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_security", "/Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_stdio", "/Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_system", "/Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_timer", "/Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_usb_cdc_rom_console", "/Users/samiamenon/Documents/self-leveling-tray/blink/managed_components/espressif__servo", "/Users/samiamenon/.espressif/v6.1/esp-idf/components/esptool_py", "/Users/samiamenon/.espressif/v6.1/esp-idf/components/freertos", "/Users/samiamenon/.espressif/v6.1/esp-idf/components/hal", "/Users/samiamenon/.espressif/v6.1/esp-idf/components/heap", "/Users/samiamenon/.espressif/v6.1/esp-idf/components/log", "/Users/samiamenon/Documents/self-leveling-tray/blink/main", "/Users/samiamenon/.espressif/v6.1/esp-idf/components/mbedtls", "/Users/samiamenon/.espressif/v6.1/esp-idf/components/partition_table", "/Users/samiamenon/.espressif/v6.1/esp-idf/components/pthread", "/Users/samiamenon/.espressif/v6.1/esp-idf/components/soc", "/Users/samiamenon/.espressif/v6.1/esp-idf/components/spi_flash", "/Users/samiamenon/.espressif/v6.1/esp-idf/components/xtensa", "" ],
+    "build_components" : [ "app_update", "bootloader", "bootloader_support", "cxx", "driver", "efuse", "esp_app_format", "esp_blockdev", "esp_bootloader_format", "esp_common", "esp_driver_dma", "esp_driver_gpio", "esp_driver_ledc", "esp_hal_ana_conv", "esp_hal_clock", "esp_hal_dma", "esp_hal_gpio", "esp_hal_gpspi", "esp_hal_i2c", "esp_hal_i2s", "esp_hal_ledc", "esp_hal_mspi", "esp_hal_pmu", "esp_hal_regi2c", "esp_hal_rtc_timer", "esp_hal_security", "esp_hal_systimer", "esp_hal_timg", "esp_hal_touch_sens", "esp_hal_twai", "esp_hal_uart", "esp_hal_usb", "esp_hal_wdt", "esp_hw_support", "esp_libc", "esp_mm", "esp_partition", "esp_pm", "esp_ringbuf", "esp_rom", "esp_security", "esp_stdio", "esp_system", "esp_timer", "esp_usb_cdc_rom_console", "espressif__servo", "esptool_py", "freertos", "hal", "heap", "log", "main", "mbedtls", "partition_table", "pthread", "soc", "spi_flash", "xtensa", "" ],
+    "build_component_paths" : [ "/Users/samiamenon/.espressif/v6.1/esp-idf/components/app_update", "/Users/samiamenon/.espressif/v6.1/esp-idf/components/bootloader", "/Users/samiamenon/.espressif/v6.1/esp-idf/components/bootloader_support", "/Users/samiamenon/.espressif/v6.1/esp-idf/components/cxx", "/Users/samiamenon/.espressif/v6.1/esp-idf/components/driver", "/Users/samiamenon/.espressif/v6.1/esp-idf/components/efuse", "/Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_app_format", "/Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_blockdev", "/Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_bootloader_format", "/Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_common", "/Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_driver_dma", "/Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_driver_gpio", "/Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_driver_ledc", "/Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_hal_ana_conv", "/Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_hal_clock", "/Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_hal_dma", "/Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_hal_gpio", "/Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_hal_gpspi", "/Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_hal_i2c", "/Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_hal_i2s", "/Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_hal_ledc", "/Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_hal_mspi", "/Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_hal_pmu", "/Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_hal_regi2c", "/Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_hal_rtc_timer", "/Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_hal_security", "/Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_hal_systimer", "/Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_hal_timg", "/Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_hal_touch_sens", "/Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_hal_twai", "/Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_hal_uart", "/Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_hal_usb", "/Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_hal_wdt", "/Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_hw_support", "/Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_libc", "/Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_mm", "/Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_partition", "/Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_pm", "/Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_ringbuf", "/Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_rom", "/Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_security", "/Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_stdio", "/Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_system", "/Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_timer", "/Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_usb_cdc_rom_console", "/Users/samiamenon/Documents/self-leveling-tray/blink/managed_components/espressif__servo", "/Users/samiamenon/.espressif/v6.1/esp-idf/components/esptool_py", "/Users/samiamenon/.espressif/v6.1/esp-idf/components/freertos", "/Users/samiamenon/.espressif/v6.1/esp-idf/components/hal", "/Users/samiamenon/.espressif/v6.1/esp-idf/components/heap", "/Users/samiamenon/.espressif/v6.1/esp-idf/components/log", "/Users/samiamenon/Documents/self-leveling-tray/blink/main", "/Users/samiamenon/.espressif/v6.1/esp-idf/components/mbedtls", "/Users/samiamenon/.espressif/v6.1/esp-idf/components/partition_table", "/Users/samiamenon/.espressif/v6.1/esp-idf/components/pthread", "/Users/samiamenon/.espressif/v6.1/esp-idf/components/soc", "/Users/samiamenon/.espressif/v6.1/esp-idf/components/spi_flash", "/Users/samiamenon/.espressif/v6.1/esp-idf/components/xtensa", "" ],
     "build_component_info" : {
         "app_update": {
             "alias": "idf::app_update",
@@ -87,6 +87,21 @@
             "file": "/Users/samiamenon/Documents/self-leveling-tray/blink/build/esp-idf/cxx/libcxx.a",
             "sources": [ "/Users/samiamenon/.espressif/v6.1/esp-idf/components/cxx/cxx_exception_stubs.cpp", "/Users/samiamenon/.espressif/v6.1/esp-idf/components/cxx/cxx_guards.cpp", "/Users/samiamenon/.espressif/v6.1/esp-idf/components/cxx/cxx_init.cpp" ],
             "include_dirs": []
+        },
+        "driver": {
+            "alias": "idf::driver",
+            "target": "___idf_driver",
+            "prefix": "idf",
+            "dir": "/Users/samiamenon/.espressif/v6.1/esp-idf/components/driver",
+            "type": "LIBRARY",
+            "lib": "__idf_driver",
+            "reqs": [ "esp_hal_i2c", "esp_hal_twai", "esp_hal_touch_sens" ],
+            "priv_reqs": [ "esp_timer", "esp_mm", "esp_driver_gpio", "esp_ringbuf", "esp_pm" ],
+            "managed_reqs": [],
+            "managed_priv_reqs": [],
+            "file": "/Users/samiamenon/Documents/self-leveling-tray/blink/build/esp-idf/driver/libdriver.a",
+            "sources": [ "/Users/samiamenon/.espressif/v6.1/esp-idf/components/driver/i2c/i2c.c", "/Users/samiamenon/.espressif/v6.1/esp-idf/components/driver/touch_sensor/touch_sensor_common.c", "/Users/samiamenon/.espressif/v6.1/esp-idf/components/driver/touch_sensor/esp32/touch_sensor.c", "/Users/samiamenon/.espressif/v6.1/esp-idf/components/driver/twai/twai.c" ],
+            "include_dirs": [ "i2c/include", "touch_sensor/include", "twai/include", "touch_sensor/esp32/include" ]
         },
         "efuse": {
             "alias": "idf::efuse",
@@ -283,6 +298,21 @@
             "sources": [ "/Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_hal_gpspi/esp32/spi_periph.c", "/Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_hal_gpspi/spi_hal.c", "/Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_hal_gpspi/spi_hal_iram.c", "/Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_hal_gpspi/spi_slave_hal.c", "/Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_hal_gpspi/spi_slave_hal_iram.c" ],
             "include_dirs": [ "include", "esp32/include" ]
         },
+        "esp_hal_i2c": {
+            "alias": "idf::esp_hal_i2c",
+            "target": "___idf_esp_hal_i2c",
+            "prefix": "idf",
+            "dir": "/Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_hal_i2c",
+            "type": "LIBRARY",
+            "lib": "__idf_esp_hal_i2c",
+            "reqs": [ "soc", "hal" ],
+            "priv_reqs": [],
+            "managed_reqs": [],
+            "managed_priv_reqs": [],
+            "file": "/Users/samiamenon/Documents/self-leveling-tray/blink/build/esp-idf/esp_hal_i2c/libesp_hal_i2c.a",
+            "sources": [ "/Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_hal_i2c/i2c_hal.c", "/Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_hal_i2c/i2c_hal_iram.c", "/Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_hal_i2c/esp32/i2c_periph.c" ],
+            "include_dirs": [ "esp32/include", "include" ]
+        },
         "esp_hal_i2s": {
             "alias": "idf::esp_hal_i2s",
             "target": "___idf_esp_hal_i2s",
@@ -433,6 +463,21 @@
             "sources": [ "/Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_hal_touch_sens/esp32/touch_sensor_legacy_hal.c", "/Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_hal_touch_sens/touch_sensor_legacy_hal.c", "/Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_hal_touch_sens/touch_sens_hal.c", "/Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_hal_touch_sens/esp32/touch_sensor_periph.c" ],
             "include_dirs": [ "esp32/include", "include" ]
         },
+        "esp_hal_twai": {
+            "alias": "idf::esp_hal_twai",
+            "target": "___idf_esp_hal_twai",
+            "prefix": "idf",
+            "dir": "/Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_hal_twai",
+            "type": "LIBRARY",
+            "lib": "__idf_esp_hal_twai",
+            "reqs": [ "soc", "hal" ],
+            "priv_reqs": [],
+            "managed_reqs": [],
+            "managed_priv_reqs": [],
+            "file": "/Users/samiamenon/Documents/self-leveling-tray/blink/build/esp-idf/esp_hal_twai/libesp_hal_twai.a",
+            "sources": [ "/Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_hal_twai/esp32/twai_periph.c", "/Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_hal_twai/twai_hal_v1.c" ],
+            "include_dirs": [ "include", "esp32/include" ]
+        },
         "esp_hal_uart": {
             "alias": "idf::esp_hal_uart",
             "target": "___idf_esp_hal_uart",
@@ -551,6 +596,21 @@
             "managed_priv_reqs": [],
             "file": "/Users/samiamenon/Documents/self-leveling-tray/blink/build/esp-idf/esp_pm/libesp_pm.a",
             "sources": [ "/Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_pm/pm_locks.c", "/Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_pm/pm_trace.c", "/Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_pm/pm_impl.c" ],
+            "include_dirs": [ "include" ]
+        },
+        "esp_ringbuf": {
+            "alias": "idf::esp_ringbuf",
+            "target": "___idf_esp_ringbuf",
+            "prefix": "idf",
+            "dir": "/Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_ringbuf",
+            "type": "LIBRARY",
+            "lib": "__idf_esp_ringbuf",
+            "reqs": [],
+            "priv_reqs": [],
+            "managed_reqs": [],
+            "managed_priv_reqs": [],
+            "file": "/Users/samiamenon/Documents/self-leveling-tray/blink/build/esp-idf/esp_ringbuf/libesp_ringbuf.a",
+            "sources": [ "/Users/samiamenon/.espressif/v6.1/esp-idf/components/esp_ringbuf/ringbuf.c" ],
             "include_dirs": [ "include" ]
         },
         "esp_rom": {
@@ -741,7 +801,7 @@
             "type": "LIBRARY",
             "lib": "__idf_main",
             "reqs": [],
-            "priv_reqs": [ "esp_driver_gpio", "espressif__servo" ],
+            "priv_reqs": [ "esp_driver_gpio", "driver", "espressif__servo" ],
             "managed_reqs": [],
             "managed_priv_reqs": [ "espressif__servo" ],
             "file": "/Users/samiamenon/Documents/self-leveling-tray/blink/build/esp-idf/main/libmain.a",
@@ -955,7 +1015,7 @@
             "priv_reqs": [ "esp_timer", "esp_mm", "esp_driver_gpio", "esp_ringbuf", "esp_pm" ],
             "managed_reqs": [],
             "managed_priv_reqs": [],
-            "include_dirs": [ "i2c/include", "touch_sensor/include", "twai/include" ]
+            "include_dirs": [ "i2c/include", "touch_sensor/include", "twai/include", "touch_sensor/esp32/include" ]
         },
         "efuse": {
             "alias": "idf::efuse",
@@ -2746,7 +2806,7 @@
             "source": "project_components",
             "lib": "__idf_main",
             "reqs": [],
-            "priv_reqs": [ "esp_driver_gpio", "espressif__servo" ],
+            "priv_reqs": [ "esp_driver_gpio", "driver", "espressif__servo" ],
             "managed_reqs": [],
             "managed_priv_reqs": [ "espressif__servo" ],
             "include_dirs": []

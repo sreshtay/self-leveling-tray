@@ -289,6 +289,26 @@ endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
   # Include the install script for the subdirectory.
+  include("/Users/samiamenon/Documents/self-leveling-tray/blink/build/esp-idf/esp_hal_i2c/cmake_install.cmake")
+endif()
+
+if(NOT CMAKE_INSTALL_LOCAL_ONLY)
+  # Include the install script for the subdirectory.
+  include("/Users/samiamenon/Documents/self-leveling-tray/blink/build/esp-idf/esp_hal_twai/cmake_install.cmake")
+endif()
+
+if(NOT CMAKE_INSTALL_LOCAL_ONLY)
+  # Include the install script for the subdirectory.
+  include("/Users/samiamenon/Documents/self-leveling-tray/blink/build/esp-idf/esp_ringbuf/cmake_install.cmake")
+endif()
+
+if(NOT CMAKE_INSTALL_LOCAL_ONLY)
+  # Include the install script for the subdirectory.
+  include("/Users/samiamenon/Documents/self-leveling-tray/blink/build/esp-idf/driver/cmake_install.cmake")
+endif()
+
+if(NOT CMAKE_INSTALL_LOCAL_ONLY)
+  # Include the install script for the subdirectory.
   include("/Users/samiamenon/Documents/self-leveling-tray/blink/build/esp-idf/esp_hal_ledc/cmake_install.cmake")
 endif()
 

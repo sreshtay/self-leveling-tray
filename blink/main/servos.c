@@ -56,8 +56,8 @@ static void startup(self_t *self) {
     servo_config_t top_servo_cfg = SERVO_CONFIG_DEFAULT(LEDC_LOW_SPEED_MODE, LEDC_TIMER_0, LEDC_CHANNEL_1, TOP_SERVO_PIN);
     iot_servo_new(&top_servo_cfg, &self->servo_top);
     gpio_set_direction(DEFAULT_LED_PIN, GPIO_MODE_OUTPUT);
-    self->bot_angle = 105;
-    self->top_angle = 105; // flat angle
+    self->bot_angle = 120;
+    self->top_angle = 50; // flat angle
     self->direction = 0.2; // speed of movement
 }
 
@@ -75,7 +75,7 @@ static void on_timer(self_t *self) {
             self->warning = false;
         }
     }
-    printf("Robot Accel: %d, %d, %d\n", self->ax, self->ay, self->az);
+    // printf("Robot Accel: %d, %d, %d\n", self->ax, self->ay, self->az);
 
     twai_message_t heartbeat = {0};
     heartbeat.identifier = 0x101;
@@ -84,18 +84,20 @@ static void on_timer(self_t *self) {
 
 
     // adjust servos
-    if (self->bot_angle >= 115) {
+    if (self->top_angle >=65) {
         self->direction = -0.2;
     }
-     if (self->bot_angle <= 105) {
-            self->direction = 0.2;
+     if (self->top_angle <= 55) {
+        self->direction = 0.2;
     }
-    self->bot_angle = self->bot_angle + self->direction;
-    self->top_angle = self->top_angle + self->direction;
+    // self->bot_angle = self->bot_angle + self->direction;
+    // self->top_angle = self->top_angle + self->direction;
 
     iot_servo_write_angle(self->servo_bot, self->bot_angle);
     iot_servo_write_angle(self->servo_top, self->top_angle);
-    printf("Servo Angle: %f\n", self->bot_angle);
+    printf("Servo Angle: %f\n", self->top_angle);
+    printf("Servo Bot Angle: %f\n", self->bot_angle);
+
 }
 
 static void blink(void *arg) {
