@@ -33,7 +33,7 @@
 #define KI 1.0f             // slowly removes leftover error
 #define BASE_TIMEOUT_MS 100 // robot tilt older than this is ignored
 #define G 9810.0f           // gravity in mm/s^2
-#define PERIOD_MS 20        // 50 Hz, as fast as the servos update
+#define PERIOD_MS 50        // 20 Hz, each servo write takes about one PWM period
 
 void imu_start(bool zero, int p_sign, int r_sign, bool swap);
 float imu_pitch(void);
@@ -128,12 +128,24 @@ static float control(float target, float base, bool have_base, float meas, bool 
     return clamp(u, MAX_TILT);
 }
 
+// only sends a new angle when it changed, each write blocks for about 20 ms
+static void write_servo(servo_handle_t s, float angle, float *last)
+{
+    if (fabsf(angle - *last) >= 0.2f)
+    {
+        iot_servo_write_angle(s, angle);
+        *last = angle;
+    }
+}
+
 static void level_task(void *arg)
 {
     float integ_pitch = 0;
     float integ_roll = 0;
     float out_pitch = 0;
     float out_roll = 0;
+    float last_top = -1000;
+    float last_bot = -1000;
     float dt = PERIOD_MS / 1000.0f;
     float step = MAX_RATE * dt;
     int count = 0;
@@ -166,19 +178,19 @@ static void level_task(void *arg)
         out_pitch = slew(out_pitch, cmd_pitch, step);
         out_roll = slew(out_roll, cmd_roll, step);
 
-        iot_servo_write_angle(servo_top, TOP_FLAT + PITCH_SERVO_SIGN * PITCH_GAIN * out_pitch);
+        write_servo(servo_top, TOP_FLAT + PITCH_SERVO_SIGN * PITCH_GAIN * out_pitch, &last_top);
         // bottom servo stays flat until roll is turned on
         if (USE_ROLL)
         {
-            iot_servo_write_angle(servo_bot, BOT_FLAT + ROLL_SERVO_SIGN * ROLL_GAIN * out_roll);
+            write_servo(servo_bot, BOT_FLAT + ROLL_SERVO_SIGN * ROLL_GAIN * out_roll, &last_bot);
         }
         else
         {
-            iot_servo_write_angle(servo_bot, BOT_FLAT);
+            write_servo(servo_bot, BOT_FLAT, &last_bot);
         }
 
         // print once a second
-        if (++count % 50 == 0)
+        if (++count % 20 == 0)
         {
             ESP_LOGI("LEVEL", "tray %.2f %.2f | robot %.2f %.2f%s | warned %.2f %.2f | cmd %.2f %.2f",
                      imu_pitch(), imu_roll(), base_pitch, base_roll, have_base ? "" : " (none)",
