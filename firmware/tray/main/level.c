@@ -26,6 +26,7 @@
 
 // control
 #define USE_BASE 1          // 0 to ignore the robot imu and use the tray imu alone
+#define USE_ROLL 0          // 0 holds the bottom servo flat, 1 lets it level sideways too
 #define MAX_TILT 15.0f      // never tilt more than this from flat, degrees
 #define MAX_RATE 90.0f      // fastest the tray is allowed to move, degrees per second
 #define KP 0.6f             // how hard the tray imu corrects right away
@@ -166,7 +167,15 @@ static void level_task(void *arg)
         out_roll = slew(out_roll, cmd_roll, step);
 
         iot_servo_write_angle(servo_top, TOP_FLAT + PITCH_SERVO_SIGN * PITCH_GAIN * out_pitch);
-        iot_servo_write_angle(servo_bot, BOT_FLAT + ROLL_SERVO_SIGN * ROLL_GAIN * out_roll);
+        // bottom servo stays flat until roll is turned on
+        if (USE_ROLL)
+        {
+            iot_servo_write_angle(servo_bot, BOT_FLAT + ROLL_SERVO_SIGN * ROLL_GAIN * out_roll);
+        }
+        else
+        {
+            iot_servo_write_angle(servo_bot, BOT_FLAT);
+        }
 
         // print once a second
         if (++count % 50 == 0)
