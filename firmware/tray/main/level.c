@@ -13,24 +13,24 @@
 #define BOTTOM_SERVO_PIN 32 // sideways servo (roll)
 #define TOP_SERVO_PIN 33    // front-back servo (pitch)
 #define BOT_FLAT 120.0f     // bottom servo angle when the tray is flat
-#define TOP_FLAT 50.0f      // top servo angle when the tray is flat
+#define TOP_FLAT 59.0f      // top servo angle when the tray is flat
 #define PITCH_SERVO_SIGN 1  // flip to -1 if raising the command tips the front down
 #define ROLL_SERVO_SIGN 1   // flip to -1 if raising the command tips the left side down
 #define PITCH_GAIN 1.0f     // servo degrees per tray degree, change if the linkage isn't 1 to 1
 #define ROLL_GAIN 1.0f
 
 // tray imu orientation
-#define TRAY_PITCH_SIGN 1  // flip to -1 if tipping the tray front up reads negative
+#define TRAY_PITCH_SIGN -1 // flip to -1 if tipping the tray front up reads negative
 #define TRAY_ROLL_SIGN 1   // flip to -1 if tipping the left side up reads negative
 #define TRAY_SWAP_XY false // true if pitch and roll come out swapped
 
 // control
 #define USE_BASE 1          // 0 to ignore the robot imu and use the tray imu alone
 #define USE_ROLL 0          // 0 holds the bottom servo flat, 1 lets it level sideways too
-#define MAX_TILT 15.0f      // never tilt more than this from flat, degrees
-#define MAX_RATE 90.0f      // fastest the tray is allowed to move, degrees per second
-#define KP 0.6f             // how hard the tray imu corrects right away
-#define KI 1.0f             // slowly removes leftover error
+#define MAX_TILT 30.0f      // never tilt more than this from flat, degrees
+#define MAX_RATE 180.0f     // fastest the tray is allowed to move, degrees per second
+#define KP 0.0f             // how hard the tray imu corrects right away
+#define KI 0.0f             // slowly removes leftover error
 #define BASE_TIMEOUT_MS 100 // robot tilt older than this is ignored
 #define G 9810.0f           // gravity in mm/s^2
 #define PERIOD_MS 50        // 20 Hz, each servo write takes about one PWM period

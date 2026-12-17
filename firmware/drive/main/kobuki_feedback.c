@@ -128,7 +128,7 @@ static void feedback_task(void *arg)
 
 void kobuki_feedback_start(void)
 {
-    xTaskCreate(feedback_task, "feedback", 3072, NULL, 5, NULL);
+    xTaskCreate(feedback_task, "feedback", 4096, NULL, 5, NULL);
 }
 
 int kobuki_heading(void)

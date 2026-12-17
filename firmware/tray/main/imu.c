@@ -288,7 +288,7 @@ void imu_start(bool zero, int p_sign, int r_sign, bool swap)
         .flags.enable_internal_pullup = true,
     };
     i2c_new_master_bus(&cfg, &bus);
-    xTaskCreate(imu_task, "imu", 4096, NULL, 6, NULL);
+    xTaskCreate(imu_task, "imu", 8192, NULL, 6, NULL);
 }
 
 // positive pitch = front up

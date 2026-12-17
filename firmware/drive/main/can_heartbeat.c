@@ -91,6 +91,6 @@ void can_heartbeat_start(void)
     twai_filter_config_t f = TWAI_FILTER_CONFIG_ACCEPT_ALL();
     twai_driver_install(&g, &t, &f);
     twai_start();
-    xTaskCreate(heartbeat_task, "heartbeat", 3072, NULL, 5, NULL);
-    xTaskCreate(receive_task, "can_rx", 3072, NULL, 5, NULL);
+    xTaskCreate(heartbeat_task, "heartbeat", 4096, NULL, 5, NULL);
+    xTaskCreate(receive_task, "can_rx", 4096, NULL, 5, NULL);
 }

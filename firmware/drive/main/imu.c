@@ -12,7 +12,7 @@
 #define PIN_SDA 21
 #define PIN_SCL 22
 #define PERIOD_MS 10    // 100 Hz
-#define TAU 0.5f        // filter time constant in s, how long before the accelerometer corrects gyro drift
+#define TAU 0.2f        // filter time constant in s, how long before the accelerometer corrects gyro drift
 #define CAL_SAMPLES 200 // 2 s of samples to calibrate
 #define STILL_DPS 0.5f  // gyro wobble allowed while calibrating, more means it's moving
 #define ACC_TOL 0.05f   // only trust the accelerometer when it reads within 5% of 1 g
@@ -209,6 +209,8 @@ static void imu_task(void *arg)
     int fails = 0;
     int count = 0;
     int64_t last_us = esp_timer_get_time();
+    // what gravity reads as on this imu, cheap ones are off by a few percent
+    float g1 = sqrtf(acc_mean[0] * acc_mean[0] + acc_mean[1] * acc_mean[1] + acc_mean[2] * acc_mean[2]);
     TickType_t last = xTaskGetTickCount();
     while (1)
     {
@@ -252,7 +254,7 @@ static void imu_task(void *arg)
 
         // accelerometer pulls it back, only when it's reading pure gravity
         float mag = sqrtf(a[0] * a[0] + a[1] * a[1] + a[2] * a[2]);
-        bool clean = trust_accel && fabsf(mag - 1.0f) < ACC_TOL && fabsf(gz) < TURN_DPS;
+        bool clean = trust_accel && fabsf(mag - g1) < ACC_TOL * g1 && fabsf(gz) < TURN_DPS;
         if (clean)
         {
             float ap, ar;
@@ -288,7 +290,7 @@ void imu_start(bool zero, int p_sign, int r_sign, bool swap)
         .flags.enable_internal_pullup = true,
     };
     i2c_new_master_bus(&cfg, &bus);
-    xTaskCreate(imu_task, "imu", 4096, NULL, 6, NULL);
+    xTaskCreate(imu_task, "imu", 8192, NULL, 6, NULL);
 }
 
 // positive pitch = front up

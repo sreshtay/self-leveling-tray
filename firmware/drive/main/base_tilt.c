@@ -9,9 +9,9 @@
 #define TILT_ID 0x060
 #define PERIOD_MS 20
 #define CALM_MS 300   // wait this long after a speed change before trusting the accelerometer again
-#define PITCH_SIGN 1  // flip to -1 if tipping the front up reads negative
+#define PITCH_SIGN -1 // flip to -1 if tipping the front up reads negative
 #define ROLL_SIGN 1   // flip to -1 if tipping the left side up reads negative
-#define SWAP_XY false // true if pitch and roll come out swapped
+#define SWAP_XY true  // true if pitch and roll come out swapped
 
 void imu_start(bool zero, int p_sign, int r_sign, bool swap);
 float imu_pitch(void);
@@ -68,5 +68,5 @@ static void tilt_task(void *arg)
 void base_tilt_start(void)
 {
     imu_start(true, PITCH_SIGN, ROLL_SIGN, SWAP_XY);
-    xTaskCreate(tilt_task, "tilt", 3072, NULL, 5, NULL);
+    xTaskCreate(tilt_task, "tilt", 4096, NULL, 5, NULL);
 }

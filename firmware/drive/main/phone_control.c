@@ -13,7 +13,7 @@
 #include "esp_log.h"
 
 #define PORT UART_NUM_2
-#define REQUIRE_TRAY 0 // 1 means no driving without the tray heartbeat
+#define REQUIRE_TRAY 1 // 1 means no driving without the tray heartbeat
 
 static volatile TickType_t last_ping = 0;
 
@@ -240,6 +240,6 @@ void phone_control_start(void)
 {
     wifi_start();
     web_start();
-    xTaskCreate(drive_task, "drive", 3072, NULL, 5, NULL);
+    xTaskCreate(drive_task, "drive", 4096, NULL, 5, NULL);
     ESP_LOGI("PHONE", "join wifi NoSpill (pw nospill149), open 192.168.4.1");
 }
